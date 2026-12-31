@@ -81,9 +81,10 @@ class InitStatusTest(unittest.TestCase):
 
     def test_no_factory_exit_2(self):
         with tempfile.TemporaryDirectory() as tmp:
-            self.assertEqual(
-                checkpoint.main(["--project", tmp, "status"]), 2
-            )
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(
+                    checkpoint.main(["--project", tmp, "status"]), 2
+                )
 
     def test_dir_escape_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
