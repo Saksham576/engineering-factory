@@ -10,3 +10,60 @@ Eight agent skills for [Claude Code](docs/claude-code.md), [Codex](docs/codex.md
 
 Clone the repository and run these from its root. Python 3.11+ only; nothing is installed and no model is called.
 
+```sh
+python3 tools/confirm.py examples/lab/plan.json
+python3 tools/confirm.py examples/lab/plan.json examples/lab/pairs.csv
+```
+
+The first previews a frozen decision rule: 12 of 16 paired cases must gain over 3%, and after 5 misses the baseline stays. The second judges 16 results against that plan and prints `DISCUSS` — exactly 12 cleared 3%, median gain 4.83%, worst case −2.63%. DISCUSS is not "ship it": the numbers cleared the bar set before seeing them, so now check the pairs were fresh and independent. [How confirmation works](docs/confirmation.md) · [Demo without installing](examples/welcome/README.md)
+
+<a name="try-it-in-two-minutes"></a>
+<a name="choose-your-setup"></a>
+<a name="ask-your-agent-to-set-it-up"></a>
+
+## Install
+
+Claude plugin, two commands:
+
+```sh
+claude plugin marketplace add bhaskar4006/engineering-factory
+claude plugin install engineering-factory@bhaskar4006-plugins
+```
+
+Skills then run namespaced, e.g. `/engineering-factory:factory-goal`. For Codex, Kiro, or a per-project install, paste into a normal chat in your project: "Use https://github.com/bhaskar4006/engineering-factory and read INSTALL.md. Install only the coordinator for my current assistant in this project. Preview the files, add only what's missing, stop on conflicts and verify. Leave my code and settings alone. Show me the first prompt." Setup needs Git and Python 3.11+ on macOS or Linux. [Full installer](INSTALL.md)
+
+First read-only request, in a fresh session (`$` in Codex, `/` elsewhere):
+
+```text
+/factory-goal Read one test and the code it covers. Find a case it might miss. Give me the input, the expected result and the evidence for it. No edits or test runs.
+```
+
+## One goal, eight skills
+
+Start with `factory-goal`; invoke the others only when they help. [What each one does](docs/tutorial.md#open-the-instructions)
+
+| Skill | Job |
+|---|---|
+| `factory-goal` | Coordinate one goal: parallel research, counterexamples, evidence, then build on request |
+| `factory-grill` | Ask the highest-impact unresolved question before design |
+| `factory-map` | Explain one approved context packet and its coverage gaps |
+| `factory-research` | Compare approaches; optional budget and stop rule |
+| `factory-design` | Draft a reversible change from the goal and examples |
+| `factory-build` | Propose a change and test from selected files |
+| `factory-review` | Independent critique of saved evidence, only when asked |
+| `factory-monitor` | Explain one saved deployment or health receipt |
+
+<a name="adaptive-stopping"></a>
+<a name="what-if-ai-had-to-show-its-work"></a>
+<a name="take-it-to-a-real-project"></a>
+
+## Guides
+
+[Start: your first change](docs/tutorial.md) · [Review](docs/review.md) · [When to stop exploring](docs/iterations.md) · [Confirm a result](docs/confirmation.md) · [Parallel work](docs/parallel-work.md) · [Questions](docs/README.md#questions) · [Research](docs/README.md#research) · [All guides](docs/README.md)
+
+Background: [How AI can give software engineers more time for discovery](https://www.linkedin.com/pulse/how-ai-can-give-software-engineers-more-time-discovery-bhaskar-gupta-fvsac/). Built primarily with Codex, made specifically for Claude Code, also runs on Codex and Kiro. The plugin is Markdown instructions only: no MCP server, hooks, or install scripts, and it sends nothing beyond your own session.
+
+[Examples](examples/README.md) · [Benchmarks](benchmarks/README.md) · [CLI reference](tools/README.md) · [Run the tests](tests/README.md) · [Contribute](.github/CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
+
+If this helped you find a missing test, star the repository to find it again.
+
