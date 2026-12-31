@@ -65,3 +65,5 @@ The coordinator alone can run the check and replay a counterexample as a regress
 ## Hand back one result
 
 Summarize status, actual workers or fallback, decision, changed files, checks run and outcomes, missing evidence and one next action. Distinguish proposed, tested and deployed. Do not promise progress after the session closes.
+
+Scratch hand-edit to prove drift test.
