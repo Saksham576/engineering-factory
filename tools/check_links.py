@@ -31,6 +31,7 @@ def anchors(path, cache={}):
             n = seen.get(base, 0)
             seen[base] = n + 1
             found.add(base if n == 0 else f"{base}-{n}")
+        found.update(re.findall(r'<a name="([^"]+)"', text))
         cache[path] = found
     return cache[path]
 
