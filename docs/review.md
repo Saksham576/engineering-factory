@@ -118,4 +118,15 @@ Use the questions that fit the design. Cite evidence or explain why a dimension 
 
 The tool costs no model tokens. Docker verification still consumes local resources. Inspect the [offline tests](../tests/test_review.py) with `python3 -m unittest tests.test_review`.
 
+## Review a branch diff
+
+`factory-review` also has a diff mode: on an explicit request naming a
+branch, pull request, or diff file plus the goal, a fresh read-only
+session that did not write the change reviews the diff itself — goal and
+diff only, no author explanation. Findings are ranked by consequence
+with a concrete failing input each; the reviewer never approves, merges,
+or edits. Sample fixtures with three planted mistakes and an equivalent
+clean diff, plus the eval protocol, are in
+[examples/review-diff/](../examples/review-diff/README.md).
+
 [All guides](README.md) · [First lesson](tutorial.md) · [Find a skill or agent](tutorial.md#open-the-instructions)
