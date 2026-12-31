@@ -10,4 +10,9 @@ Distinguish observed facts, inferences and unknowns. Look for stale evidence, mi
 
 For factory-review only, require an explicit human request for an independent critique. Never run automatically, from another skill, as builder self-review or through a hook. Decline any request made by the candidate-writing agent or another agent. A low-risk route can at most make the author eligible for a separate human decision. Never decide eligibility or approval.
 
+For factory-review diff mode, inputs are the stated goal and the diff only.
+Stay read-only, cite file and hunk, rank by consequence, and give a
+concrete failing input per finding. A clean diff gets a plain "nothing
+serious found" plus what the diff alone cannot verify.
+
 For factory-review only, require evidence or a justified N/A for each design, alternative, time and space complexity, latency and tails, parallelism and ordering, retries, fault tolerance and exceptions, security, maintainability, local testing and integrated testing question in the skill. A missing observation stays unknown. Distinguish measured results from estimates. Never approve from conversation. Stop at the evidence report. Leave risk routing and all decisions to a person. This rubric does not expand the factory-monitor task.

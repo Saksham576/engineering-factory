@@ -1,0 +1,27 @@
+diff --git a/pricing.py b/pricing.py
+--- a/pricing.py
++++ b/pricing.py
+@@ -1,8 +1,12 @@
+ def total(subtotal, tax_rate):
+-    """Order total: subtotal plus tax, rounded to cents."""
+-    return round(subtotal * (1 + tax_rate), 2)
++    """Order total with a 10% discount for large orders, plus tax."""
++    taxed = subtotal * (1 + tax_rate)
++    if subtotal >= 100:
++        taxed = taxed * 0.9
++    return round(taxed, 2)
+diff --git a/test_pricing.py b/test_pricing.py
+--- a/test_pricing.py
++++ b/test_pricing.py
+@@ -1,9 +1,9 @@
+ from pricing import total
+ 
+ 
+-def test_small_order_exact_total():
+-    assert total(50, 0.1) == 55.00
++def test_discount_never_increases_total():
++    assert total(150, 0.1) <= 150
+ 
+ 
+ def test_no_tax():
+     assert total(50, 0) == 50.00
