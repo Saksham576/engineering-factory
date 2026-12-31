@@ -19,7 +19,7 @@ FENCE = re.compile(r"^```.*?^```", re.M | re.S)
 def slug(text):
     text = re.sub(r"[`*_~\[\]()]", "", text.strip().lower())
     text = re.sub(r"[^\w\- ]", "", text)
-    return re.sub(r"\s+", "-", text)
+    return text.replace(" ", "-")
 
 
 def anchors(path, cache={}):
