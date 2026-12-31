@@ -32,10 +32,10 @@ claude plugin install engineering-factory@bhaskar4006-plugins
 
 Skills then run namespaced, e.g. `/engineering-factory:factory-goal`. For Codex, Kiro, or a per-project install, paste into a normal chat in your project: "Use https://github.com/bhaskar4006/engineering-factory and read INSTALL.md. Install only the coordinator for my current assistant in this project. Preview the files, add only what's missing, stop on conflicts and verify. Leave my code and settings alone. Show me the first prompt." Setup needs Git and Python 3.11+ on macOS or Linux. [Full installer](INSTALL.md)
 
-First read-only request, in a fresh session (`$` in Codex, `/` elsewhere):
+First request, in Herdr or your usual terminal, fresh session (`$` in Codex, `/` elsewhere) — or point it read-only at one test in your own project. Goal spans projects? [Give the assistant a map](docs/meta-repo.md).
 
 ```text
-/factory-goal Read one test and the code it covers. Find a case it might miss. Give me the input, the expected result and the evidence for it. No edits or test runs.
+$factory-goal Fix checkout. A valid $5 coupon takes a $30 order to $25. Retrying it leaves the total at $25. Keep other coupons working. Add and run local tests.
 ```
 
 ## One goal, eight skills
