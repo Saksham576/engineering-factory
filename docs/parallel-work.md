@@ -66,4 +66,4 @@ Look for the actual workers used and any gaps. Some hosts perform the assignment
 - Same repository. For independent changes, use [Git worktrees](worktrees.md) to isolate branches. If two changes need the same files or a shared decision, [order the work](release.md). [Herdr](herdr.md) can open a reviewed terminal layout if useful.
 - After a push. Start a [read-only delivery watch](pipeline.md#watch-one-real-change) when needed. Each observed push has a separate history. Check the deployed revision and [customer outcome](canary.md). The watch stops at its limit or when its process stops. A saved report is one observation.
 
-[All workflows](tools.md) · [Use the pattern without skills](pattern.md) · [Back to the start](../README.md)
+[Work that outlasts one session](long-running.md) · [All workflows](tools.md) · [Use the pattern without skills](pattern.md) · [Back to the start](../README.md)
