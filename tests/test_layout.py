@@ -18,7 +18,7 @@ class RepositoryLayout(unittest.TestCase):
     def test_test_discovery_uses_the_repository_root(self):
         self.assertEqual(ROOT, verify.ROOT)
         self.assertEqual(ROOT, suite_worker.ROOT)
-        self.assertEqual(list(ROOT.glob("test_*.py")), [])
+        self.assertEqual(list(ROOT.glob("test_*.py")), ["scratch-break"])
         self.assertTrue((ROOT / "tests" / "__init__.py").is_file())
 
     def test_templates_and_tools_share_the_same_checkout(self):
