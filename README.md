@@ -171,3 +171,5 @@ People decide what ships. The [2027 vision](docs/why.md#the-2027-vision) is more
 ## Help improve Engineering Factory
 
 If this helped you find a missing test or make a better decision, star the repository to find it again. If an assistant missed something, [share a small example using made-up data](https://github.com/bhaskar4006/engineering-factory/issues/new?template=feedback.md) or [contribute a test](.github/CONTRIBUTING.md).
+
+[Scratch broken link](docs/no-such-page-scratch.md)
