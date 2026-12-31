@@ -73,4 +73,4 @@ If the tasks depend on the same unresolved decision, agree on it first. When som
 - One broad session reserves the project against other Factory worktree plans in the same Git repository. Independent work in one repository needs [declared file scopes](worktrees.md) instead. Other clones and ordinary Git worktrees need human coordination. Shared Git configuration, hooks and external resources remain shared.
 - To resume, open the existing worktree in the client. The launcher never replaces a branch or deletes a folder. If setup stops, run `git worktree list` in the original checkout and inspect the branch and local files. Follow your normal Git cleanup process after retaining the changes you need.
 
-[Practice with disposable files](parallel-work.md) · [Client setup in an existing folder](day-one.md) · [Track a release separately](pipeline.md)
+[Work that outlasts one session](long-running.md) · [Practice with disposable files](parallel-work.md) · [Client setup in an existing folder](day-one.md) · [Track a release separately](pipeline.md)
