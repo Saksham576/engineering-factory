@@ -53,3 +53,5 @@ contains a mid-flight sample — three features passing, two to go — and a
 continuation exercise. A fresh session given only those files should be
 able to do the next feature without asking what happened before. One
 pass is evidence, not a guarantee.
+
+[All guides](README.md)
