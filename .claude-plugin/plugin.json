@@ -1,0 +1,37 @@
+{
+  "agents": [
+    "./.claude/agents/factory-candidate-writer.md",
+    "./.claude/agents/factory-context-mapper.md",
+    "./.claude/agents/factory-design-reviewer.md",
+    "./.claude/agents/factory-evidence-reviewer.md",
+    "./.claude/agents/factory-requirements-coach.md",
+    "./.claude/agents/factory-researcher.md"
+  ],
+  "author": {
+    "name": "Bhaskar Gupta",
+    "url": "https://github.com/bhaskar4006"
+  },
+  "description": "Eight agent skills coordinated by factory-goal: given one goal, the agent compares approaches, tests its own assumptions, and shows evidence before building, with risk-based review deciding where rigor pays.",
+  "displayName": "Engineering Factory",
+  "documentationUrl": "https://github.com/bhaskar4006/engineering-factory/blob/main/docs/README.md",
+  "homepage": "https://github.com/bhaskar4006/engineering-factory",
+  "icon": "./docs/images/what-if-ai-tested-its-own-ideas.png",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "kiro",
+    "orchestration",
+    "sdlc",
+    "research-loop",
+    "risk-based-review"
+  ],
+  "license": "MIT",
+  "name": "engineering-factory",
+  "repository": "https://github.com/bhaskar4006/engineering-factory",
+  "skills": [
+    "./.claude/skills"
+  ],
+  "supportUrl": "https://github.com/bhaskar4006/engineering-factory/issues",
+  "version": "0.1.0"
+}

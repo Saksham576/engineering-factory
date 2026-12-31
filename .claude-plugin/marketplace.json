@@ -1,0 +1,14 @@
+{
+  "name": "bhaskar4006-plugins",
+  "owner": {
+    "name": "Bhaskar Gupta",
+    "url": "https://github.com/bhaskar4006"
+  },
+  "plugins": [
+    {
+      "description": "Eight agent skills coordinated by factory-goal: given one goal, the agent compares approaches, tests its own assumptions, and shows evidence before building, with risk-based review deciding where rigor pays.",
+      "name": "engineering-factory",
+      "source": "./"
+    }
+  ]
+}
