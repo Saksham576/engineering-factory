@@ -1,117 +1,78 @@
 # Start here
 
-Start with `factory-goal`. Describe the outcome you want and what must keep working. Leave the solution open.
+Start with `factory-goal`. Describe the outcome you want and what must keep
+working. Leave the solution open. Ten guides cover normal use; everything
+else is [Research](#research), kept for when you want the evidence.
 
-Choose your starting point.
+## The ten user guides
 
-- [Try it here](../examples/welcome/README.md). Find the missing test in a two-minute exercise on GitHub.
-- [Follow the first lesson](tutorial.md). Practice in a temporary folder, then check a simulated release.
-- [Install the coordinator](../INSTALL.md). Begin with a read-only question in your own project.
+1. [Start: your first change](tutorial.md) — practice in a temporary folder, then check a simulated release. Includes [what each of the eight skills does](tutorial.md#open-the-instructions).
+2. [Install the coordinator](../INSTALL.md) — begin with a read-only question in your own project. Client notes: [Claude Code](claude-code.md) · [Codex](codex.md) · [Kiro](kiro.md).
+3. [Review: who should check this change?](review.md) — choose the reviewer and the evidence they need.
+4. [When to stop exploring](iterations.md) — budget distinct options, stop on a rule, keep the baseline if nothing qualifies.
+5. [Confirm a result](confirmation.md) — judge one finalist against the current version on fresh paired cases.
+6. [Parallel work](parallel-work.md) — one goal per project session; researchers and counterexample hunters work read-only.
+7. [Why this workflow](why.md) — what the factory adds, and the 2027 vision.
+8. [Try the demo without installing](../examples/welcome/README.md) — find the missing test in two minutes.
+9. [Find a command](../tools/README.md) — CLI reference for the tools behind the skills.
+10. [Run the tests](../tests/README.md) — verify a change the way CI does.
 
-If the goal spans projects, [give the assistant a map](meta-repo.md). For the reasoning behind the workflow, read [from intent to outcome](why.md).
+<a name="follow-one-change"></a>
+<a name="adaptive-stopping"></a>
+<a name="what-the-experiment-found"></a>
+<a name="find-a-skill-or-agent"></a>
+<a name="explore-by-topic"></a>
 
-[Walk through the workflow](tools.md) · [Try adaptive stopping](#adaptive-stopping) · [Find a command](../tools/README.md) · [Run tests](../tests/README.md) · [Repository](../README.md)
+## Questions
 
-## Follow one change
+**Which skill do I start with?** `factory-goal`, always. The other seven are
+separate choices for when the coordinator's loop is more than you need.
 
-| In order | Do this | Move on when… |
-|---|---|---|
-| 1. Set up | [Open Herdr or your usual terminal](tutorial.md#1-set-up-your-terminal). Choose [Codex](codex.md), [Claude Code](claude-code.md) or [Kiro](kiro.md). | You know which project is open. |
-| 2. Define the goal | [Ask the coordinator](tutorial.md#2-give-the-coordinator-one-goal). State the outcome and the promises the software must keep. | You have a success example and something to protect. |
-| 3. Research and build | [Compare options](#adaptive-stopping) when the design is open. Use [a specialist](tutorial.md#4-choose-a-specialist-only-when-it-helps) or keep the same chat. | You can show what failed, the smallest change and the tests that ran. |
-| 4. Decide | [Check the contract](contracts.md) if a mistake is costly. [Choose the reviewer](review.md). | The evidence meets the project’s rules. |
-| 5. Observe | [Follow a push](pipeline.md) and [test the customer experience](canary.md). | You can identify the deployed revision and show the customer result. |
+**Will it edit my code?** Only on request. A first run can be entirely
+read-only, and the coordinator shows evidence before proposing a change.
 
-For your next project, choose [a new worktree](sessions.md) for an isolated change or [an existing project](day-one.md) to stay in your current folder. Use [the pattern with any harness](pattern.md) if you prefer plain prompts.
+**Plugin or per-project install?** The Claude plugin is two commands and
+namespaced. The installer copies the coordinator into one project and also
+serves Codex and Kiro. See [INSTALL.md](../INSTALL.md).
 
-## Adaptive stopping
+**What does exploration cost?** You set the budget: "Budget 10 options. Stop
+after 3 misses." Skip the search entirely for a routine fix; start with a
+failing test. See [when to stop](iterations.md).
 
-For a clear fix, start with a failing test. When several designs are worth exploring, decide what counts as an improvement and how much effort you can spend. Try this in Codex. In Claude Code or Kiro, start with `/factory-goal`.
+**What data leaves my machine?** The skills are Markdown instructions. There
+is no server, account, or telemetry; nothing is sent beyond your own
+assistant session. See [SECURITY.md](../SECURITY.md).
 
-```text
-$factory-goal Plan how to finish CI sooner while running every check. Budget 10 options. Stop after 3 misses.
-```
+**Where is the evidence for the stopping rule?** Behind [Research](#research):
+the math, the simulations, and the replay that rejected its own rule.
 
-The same request works with [`factory-research`](portable.md#plan-an-experiment). The skills plan the experiment. The budget alone starts no tests.
+## Research
 
-1. Explore four distinct options. The [37% checkpoint](math.md#what-changes-when-we-can-go-back) rounds up. Count repeat measurements separately.
-2. Keep the best option that passes the required checks. After the checkpoint, each new option that fails to beat it counts as a miss. An improvement resets the count. If nothing qualifies, use the full budget and keep the baseline.
-3. Stop after three consecutive misses or at ten trials. Check the chosen option on fresh cases. Keep the baseline if it fails.
+Studies, design background, and operating notes. Nothing here is required
+for normal use, and no page has been deleted — old links keep working.
 
-If timings vary, [compare one finalist against the baseline](confirmation.md) on a fixed batch of fresh cases. The [research report](../benchmarks/evolution/README.md) shows why a large average gain can disappear on another project.
+### Studies and experiments
 
-### What the experiment found
+- [The math behind the workflow](math.md) · [Automatic research for a CI bottleneck](experiments.md) · [Find failures earlier in serial CI](lab.md)
+- [Give AI a goal to investigate](ai-research.md) · [An implementation agent with a fixed evaluator](agent.md) · [Four optional CLI exercises](cli-lab.md)
+- [Did the fix break a passing test?](junit.md) · [Verify your installation](validation.md) · [Appendix: comparisons and acknowledgments](appendix.md)
+- [Benchmarks](../benchmarks/README.md) — recall simulations and the CI-history replay.
 
-We tested 40 settings on 1,000 simulated scheduling problems. We chose one setting before comparing it with two familiar approaches on 2,000 new problems. Each trial tested a distinct way to schedule the same checks.
+### Design and background
 
-| Search plan | Average trials | Passed fresh checks |
-|---|---:|---:|
-| Use all 40 trials | 40.00 | 1,945 of 2,000 (97.25%) |
-| Explore 15, then stop at the first improvement, up to 40 | 23.98 | 1,947 of 2,000 (97.35%) |
-| Explore four, then stop after one miss, up to ten | 5.08 | 1,936 of 2,000 (96.80%) |
+- [Choosing a software factory](research.md) · [Offline comparison with AI Software Factory](comparison.md) · [Choosing a requirements workflow](spec-research.md)
+- [Choosing how agents build a change](agent-references.md) · [Trace a change across repositories](architecture.md) · [Find the owner and consumers of a change](catalog.md)
+- [Draft a catalog from local Git commits](discovery.md) · [Give an agent a map of several repositories](meta-repo.md) · [When a change crosses a package boundary](spec.md)
+- [Get a proposal for your codebase](project-build.md) · [Use the pattern with your own tools](pattern.md) · [Prepare a peer review from two commits](change.md)
+- [Check a rule that must never break](contracts.md) · [Choose a workflow](tools.md)
 
-The shorter plan saved 78.8% of trials relative to the first-improvement plan. Its pass rate was 0.55 percentage points lower. Both the budget and the stopping rule changed. In 1,856 cases the short plan stopped at trial five, its first opportunity. The study measured search trials. Token costs and developer time remain unmeasured.
+### Operating the factory
 
-Use a longer wait when late improvements matter. [Try two stopping rules side by side](tutorial.md#compare-two-stopping-rules) or [read the methods and uncertainty intervals](../benchmarks/recall/README.md#how-we-tuned-the-rule).
+- [Give your project one goal](day-one.md) · [A first lab for two engineers](onboarding.md) · [Project setup and privacy](portable.md)
+- [Set up Herdr](herdr.md) · [One worktree, one project, one conversation](sessions.md) · [One local Git worktree per task](worktrees.md)
+- [Run independent builds side by side](parallel.md) · [Working in parallel](10x.md) · [Trace a push through deployment](pipeline.md)
+- [Check a deployed service once](canary.md) · [Read a health receipt](canary.md#let-factory-monitor-explain-the-window) · [Run the review handoff](dashboard.md)
+- [Reconcile model usage after a run](cost.md) · [Measure progress toward autonomy](readiness.md) · [A manual retrospective for recurring friction](retrospective.md)
+- [Operate a private pilot](runbook.md) · [What to run on a timer](schedules.md) · [Plan a release and open issues](release.md)
+- [Use Claude Code for headless build and review](claude-transport.md)
 
-## Find a skill or agent
-
-Start with `factory-goal` in one project. The other seven skills are separate choices. Select the diagram to open the instructions for each assistant.
-
-<p align="center">
-  <a href="tutorial.md#open-the-instructions"><img src="images/eight-skills.png" width="470" alt="One goal. Eight skills. A coordinator asks a researcher to find alternatives and a tester to find counterexamples. One editor tests the change. Choose Goal, Grill, Map, Research, Design, Build, Review or Monitor as needed."></a>
-</p>
-
-[Goal](tutorial.md#2-give-the-coordinator-one-goal) · [Grill](tutorial.md#3-ask-the-question-that-changes-the-design) · [Map](tutorial.md#map) · [Research](tutorial.md#research) · [Design](tutorial.md#design) · [Build](tutorial.md#build) · [Review](tutorial.md#review) · [Monitor](tutorial.md#monitor)
-
-[All 24 skill definitions and agent roles](tutorial.md#open-the-instructions) · [Choose a workflow](tools.md) · [The math behind the workflow](math.md)
-
-## Explore by topic
-
-The rest is a reference. Open a topic when you need it.
-
-<details>
-<summary>Set up your team and run several projects</summary>
-
-- [First change in your application](day-one.md) · [Installer and privacy](portable.md) · [Pair exercise](onboarding.md)
-- [Herdr](herdr.md) · [Worktrees](worktrees.md) · [Project sessions](sessions.md) · [Two practice projects](parallel-work.md) · [Working in parallel](10x.md)
-- [Optional CLI exercises](cli-lab.md) · [Installation checks](validation.md)
-
-</details>
-
-<details>
-<summary>Understand the code and choose a design</summary>
-
-- [One decision and its tests](pattern.md) · [Requirements across packages](spec.md) · [Change proposals in your language](project-build.md)
-- [Meta-repository for agents](meta-repo.md) · [Dependency maps](architecture.md) · [Discover packages](discovery.md) · [Owners and consumers](catalog.md)
-- [Release planning](release.md) · [Prepare a review from two commits](change.md)
-
-</details>
-
-<details>
-<summary>Run experiments and check results</summary>
-
-- [AI proposals](ai-research.md) · [Plan a budget in chat](portable.md#plan-an-experiment) · [Measure an improvement](math.md#did-the-team-really-save-time)
-- [Confirm one finalist](confirmation.md) · [When to stop measuring](math.md#why-wait-for-the-whole-batch) · [Replay the evidence](../benchmarks/evolution/README.md#reproduce-the-results)
-- [Run a search](iterations.md) · [Choose when to stop](iterations.md#try-adaptive-stopping-with-recall) · [Compare 40 settings](../benchmarks/recall/README.md#how-we-tuned-the-rule)
-- [Test scheduling](experiments.md) · [Find failures sooner](lab.md) · [A supervised implementation agent](agent.md)
-- [Formal verification](contracts.md) · [Compare named tests](junit.md) · [Review rules](review.md)
-
-</details>
-
-<details>
-<summary>Operate the Factory and learn from releases</summary>
-
-- [Supervised pilot](runbook.md) · [Parallel builds](parallel.md) · [Claude Code headless transport](claude-transport.md)
-- [Delivery tracker](pipeline.md) · [Service checks](canary.md) · [Read a health receipt](canary.md#let-factory-monitor-explain-the-window) · [Review waiting time](dashboard.md)
-- [Model costs](cost.md) · [Readiness](readiness.md) · [Manual retrospective](retrospective.md) · [Optional schedules](schedules.md)
-
-</details>
-
-<details>
-<summary>Design and background</summary>
-
-- [Design choices](why.md) · [The 2027 vision](why.md#the-2027-vision)
-- [Related systems](research.md) · [Comparison](comparison.md) · [Agent design](agent-references.md) · [Specification research](spec-research.md) · [Acknowledgments](appendix.md)
-
-</details>
