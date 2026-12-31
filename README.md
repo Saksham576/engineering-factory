@@ -14,6 +14,29 @@
   <a href="docs/README.md">All guides</a>
 </p>
 
+## First success: two commands, no AI, no set-up
+
+Clone the repository and run these from its root. Python 3.11+ is the only
+requirement; nothing is installed and no model is called.
+
+```sh
+python3 tools/confirm.py examples/lab/plan.json
+python3 tools/confirm.py examples/lab/plan.json examples/lab/pairs.csv
+```
+
+The first command previews a frozen decision rule for one example: is
+`idea-06` at least 3% faster than `current` on latency, without any case
+getting more than 10% worse? It prints the bar set in advance — 12 of 16
+paired cases must clear the gain, and after 5 misses the baseline stays.
+No early success: the full batch and every required check still run.
+
+The second command judges 16 paired results against that frozen plan. It
+prints `DISCUSS`: exactly 12 cases cleared 3%, the median gain was 4.83%,
+the worst case lost 2.63%, and no required check failed. DISCUSS is not
+"ship it" — it means the numbers cleared the bar you set before seeing them,
+so now check that the pairs were fresh and independent, that they represent
+real work, and what the change costs to run. [How confirmation works](docs/confirmation.md).
+
 Every engineering team has a few ideas saved for a quiet afternoon. The afternoon rarely comes.
 
 Software engineering has always been a journey of curiosity. We imagine possibilities, experiment, learn from failures and gradually discover better ways of building things.
