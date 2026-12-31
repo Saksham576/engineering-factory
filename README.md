@@ -61,6 +61,31 @@ The answer should cite the code and distinguish predictions from test results. I
 
 [Install from a terminal](INSTALL.md#try-the-commands-yourself) · [Use plain prompts instead](docs/tutorial.md#use-any-other-harness) · [Instructions for agents](llms.txt)
 
+## Install as a Claude plugin
+
+Engineering Factory is also packaged as a Claude plugin: the same eight skills
+and six supporting agents, namespaced so they never collide with your own.
+Add this repository as a marketplace, then install the plugin:
+
+```sh
+claude plugin marketplace add bhaskar4006/engineering-factory
+claude plugin install engineering-factory@bhaskar4006-plugins
+```
+
+Skills then run as `/engineering-factory:factory-goal`, `/engineering-factory:factory-research`,
+and so on. Every skill is explicit-invocation only: nothing runs on an
+automatic match, and the coordinator delegates only when you invoke it directly.
+
+What the plugin does with data: it is Markdown instructions only. It bundles no
+MCP server, no hooks, and no scripts that run on install or invocation, and it
+sends nothing anywhere beyond your own Claude session. Skills read project
+files only within the scope you explicitly give them, and several are read-only
+by design. The Codex and Kiro setups above are unchanged; the plugin is an
+additional way to install the Claude Code skills, not a replacement.
+
+Engineering Factory was built primarily with Codex, made specifically for
+Claude Code, and also runs on Codex and Kiro.
+
 ## Try it in two minutes
 
 Run the practice setup in a terminal on macOS or Linux with Git and Python 3.11+. The checkout tests use Node.js 20+. Your own application can use any language.
